@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Grocery Planner</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet" />
+  <style>
+    body { background: #0f1115; color: #e6e6e6; }
+    .card { background: #171a21; border: 1px solid #262b36; }
+    .card-header { background: #1d2129; border-bottom: 1px solid #262b36; font-weight: 600; }
+    .form-label { color: #aeb6c2; font-size: .85rem; }
+    .form-control, .form-select { background: #0f1115; color: #e6e6e6; border-color: #2a3140; }
+    .form-control:focus, .form-select:focus { background: #0f1115; color: #e6e6e6; border-color: #4c82f7; box-shadow: none; }
+    .badge-bench { background: #3a2f12; color: #f0c674; }
+    .muted { color: #8b93a1; }
+    .over { color: #ff6b6b; }
+    .ok { color: #7bd88f; }
+    table { color: #e6e6e6; }
+    th { color: #aeb6c2; font-weight: 600; }
+    .pantry-chip { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container py-4" style="max-width: 1000px;">
+    <h3 class="mb-1">Smart Grocery Planner</h3>
+    <p class="muted mb-3">
+      Estimate what you need, buy inside your budget, make it last.
+      Prices here are a
+      <span class="badge badge-bench">market benchmark</span>
+      seed set, not live store offers.
+    </p>
+
+    <ul class="nav nav-pills mb-4" id="tabs">
+      <li class="nav-item"><button class="nav-link active" data-tab="planner">Planner</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="compare">Price compare</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="history">History</button></li>
+    </ul>
+
+    <!-- PLANNER TAB -->
+    <div id="tab-planner" class="row g-4">
+      <div class="col-lg-5">
+        <div class="card">
+          <div class="card-header">Your needs</div>
+          <div class="card-body">
+            <div class="mb-3">
+              <label class="form-label">Budget (Rp)</label>
+              <input id="budget" type="number" class="form-control" value="150000" min="0" />
+            </div>
+            <div class="row">
+              <div class="col mb-3">
+                <label class="form-label">Days</label>
+                <input id="days" type="number" class="form-control" value="7" min="1" />
+              </div>
+              <div class="col mb-3">
+                <label class="form-label">Home meals / day</label>
+                <input id="meals" type="number" class="form-control" value="2" min="1" />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Portion size</label>
+              <select id="portion" class="form-select">
+                <option value="0">Small</option>
+                <option value="1" selected>Medium</option>
+                <option value="2">Large</option>
+              </select>
+            </div>
+            <div class="form-check mb-3">
+              <input id="noBeef" class="form-check-input" type="checkbox" />
+              <label class="form-check-label" for="noBeef">No beef</label>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Already in your pantry (click to toggle)</label>
+              <div id="pantry" class="d-flex flex-wrap gap-2"></div>
+            </div>
+            <button id="go" class="btn btn-primary w-100">Plan my groceries</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div id="results"></div>
+      </div>
+    </div>
+
+    <!-- COMPARE TAB -->
+    <div id="tab-compare" class="d-none">
+      <div class="card">
+        <div class="card-header">Compare offers by unit price</div>
+        <div class="card-body">
+          <div class="mb-3" style="max-width:300px;">
+            <label class="form-label">Ingredient</label>
+            <select id="cmpIngredient" class="form-select"></select>
+          </div>
+          <div id="compareResults"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY TAB -->
+    <div id="tab-history" class="d-none">
+      <div class="card">
+        <div class="card-header">Your past plans</div>
+        <div class="card-body"><div id="historyResults" class="muted">Loading...</div></div>
+      </div>
+      <div id="suggestions"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
